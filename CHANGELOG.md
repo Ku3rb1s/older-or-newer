@@ -1,5 +1,8 @@
 # Neuerungen
 
+## 1.6.31 – 29.11.2026
+- Uhr (Profi) hält an, wenn der Tab im Hintergrund ist; Pfeiltasten wirken nicht hinter der Rückfrage oder mit ⌘/Strg; schnelles Neustarten übernimmt keine alte Antwort
+
 ## 1.6.30 – 28.11.2026
 - Töne und Vibration stellst du jetzt einmal in der Jukebox ein – für alle Spiele
 

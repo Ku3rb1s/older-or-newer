@@ -1,7 +1,7 @@
 /* Older or Newer – Spielablauf und Anzeige
    Prinzip wie „Higher or Lower“: Oben steht ein Song mit Jahr, unten läuft ein neuer Song. Älter oder neuer?
    Richtig → der neue Song rückt nach oben, die Serie wächst. Ein Fehler beendet das Spiel. */
-const APP_VERSION = '1.6.30', APP_DATE = '28.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.6.31', APP_DATE = '29.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -309,8 +309,9 @@ async function guess(dir) {
   G.chain.push(next);
   renderMeta();
   if (G.streak === G.best + 1 && G.best > 0) toast('🏆 ' + tx('Neuer Rekord!'), 1800);
+  const g0 = G;
   await sleep(1150);
-  if (!G || G.over) return;
+  if (!G || G !== g0 || G.over) return;
   const nn = pickNext(next);
   if (!nn) { G.over = true; G.allDone = true; return endGame(); }   // alle Songs geschafft
   G.used.add(nn.id);
@@ -634,8 +635,18 @@ self.liveLang = () => {
   if (sheet.open) { renderSettings(); goPage($('#sheetSettings .page.active')?.dataset.page || 'main'); }
   if (G && !$('#game').classList.contains('hidden')) { renderMeta(); if (!G.locked) { renderBoard(); setAnswer(true); } }
 };
+
+// Tab/App im Hintergrund (Anruf, Sperrbildschirm): Uhr anhalten – Unterbrechungen kosten keine Zeit
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = performance.now(); return; }
+  if (!hiddenAt || !G) { hiddenAt = 0; return; }
+  const d = performance.now() - hiddenAt; hiddenAt = 0;
+  if (G.tEnd && !G.locked && !G.over) G.tEnd += d;
+});
 document.addEventListener('keydown', e => {
-  if ($('#game').classList.contains('hidden') || sheet.open || e.target.matches?.('input,select,textarea')) return;
+  if ($('#game').classList.contains('hidden') || sheet.open || $('#askDlg')?.open || e.target.matches?.('input,select,textarea')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;   // Browser-Kürzel (⌘1–4, Strg+A …) nicht als Antwort werten
   if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); guess('older'); }
   else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); guess('newer'); }
   else if (e.code === 'Space') { e.preventDefault(); if (G?.over) endGame(); else if (G) toggle(G.next); }

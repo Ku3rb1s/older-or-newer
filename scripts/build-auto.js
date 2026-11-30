@@ -45,7 +45,10 @@ async function playlist(id) {
 }
 // Alle Klammern und „ - Zusatz“ weglassen: „Waka Waka (Esto Es Africa)“ = „Waka Waka (This Time for Africa)“,
 // „This Girl (Kungs Vs Cookin' On 3 Burners)“ = „This Girl“ – sonst landet derselbe Song zweimal im Spiel
-const key = (t, a) => normStr(baseTitle(t).replace(/\s*[([].*?[)\]]/g, '').replace(/\s+-\s+.*$/, '')) + '|' + normStr(String(a).split(/ & | x | feat\.? | with |, /i)[0]);
+// Interpret: „The“ vorne weg und Künstlernamen-Wechsel gleichsetzen („The Goo Goo Dolls“ = „Goo Goo Dolls“, „Diddy“ = „Puff Daddy“)
+const ALIAS = { diddy: 'puffdaddy', pdiddy: 'puffdaddy', puffdiddy: 'puffdaddy' };   // Schlüssel wie normStr (ohne Leerzeichen)
+const artistKey = a => { const n = normStr(String(a).split(/ & | x | feat\.? | with |, /i)[0].trim().replace(/^the\s+/i, '')); return ALIAS[n] || n; };
+const key = (t, a) => normStr(baseTitle(t).replace(/\s*[([].*?[)\]]/g, '').replace(/\s+-\s+.*$/, '')) + '|' + artistKey(a);
 const cleanTitle = t => baseTitle(t.title_short || t.title).replace(/\s+[-–—]\s+.*\b(remaster(ed)?|version|edit)\b.*$/i, '').trim();
 
 (async () => {

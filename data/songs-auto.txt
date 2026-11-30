@@ -188,7 +188,6 @@
 2007 | Linkin Park | Bleed It Out | auto dz=676840
 2007 | M.I.A. | Paper Planes | auto dz=943376
 2007 | Paramore | Misery Business | auto dz=3829140
-2007 | The Goo Goo Dolls | Iris | auto dz=2680867
 2007 | THE-DREAM | I Luv Your Girl | auto dz=925893
 2007 | Timbaland | The Way I Are | auto dz=4685514
 2008 | Agnes | Release Me | auto dz=76494590
@@ -228,7 +227,6 @@
 2009 | Paramore | The Only Exception | auto dz=4288426
 2009 | Pitbull | Hotel Room Service | auto dz=4310863
 2009 | Skillet | Monster | auto dz=4116951
-2009 | The Black Eyed Peas | Meet Me Halfway | auto dz=4284028
 2009 | Yeah Yeah Yeahs | Heads Will Roll | auto dz=2925107
 2010 | Alter Bridge | I Know It Hurts | auto dz=14062787
 2010 | Andreas Gabalier | I sing a Liad für di | auto dz=6816695 de
@@ -359,7 +357,6 @@
 2014 | Chris Brown | Loyal | auto dz=648152282
 2014 | Coldplay | A Sky Full of Stars | auto dz=80134624
 2014 | David Guetta | Shot Me Down | auto dz=74457141
-2014 | Diddy | I'll Be Missing You | auto dz=82487070
 2014 | Ed Sheeran | Photograph | auto dz=79875054
 2014 | Galantis | Runaway (U & I) | auto dz=86453925
 2014 | J. Cole | No Role Modelz | auto dz=1591188152
@@ -410,7 +407,7 @@
 2015 | Demi Lovato | Cool for the Summer | auto dz=109703218
 2015 | Disturbed | The Sound of Silence | auto dz=105765234
 2015 | EFF | Stimme | auto dz=113983416 de
-2015 | Fall Out Boy | Centuries | auto dz=92872156
+2014 | Fall Out Boy | Centuries | auto dz=92872156
 2015 | Flo Rida | My House | auto dz=97786984
 2015 | G-Eazy | Me, Myself & I | auto dz=114395812
 2015 | Jack Ü | Where Are Ü Now | auto dz=95963378

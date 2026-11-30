@@ -1,5 +1,8 @@
 # Neuerungen
 
+## 1.6.32 – 30.11.2026
+- Doppelte Songs mit falschem Jahr entfernt („Iris“ und „I'll Be Missing You“ kamen zusätzlich mit dem Jahr eines Best-of-Albums vor), „Centuries“ jetzt 2014
+
 ## 1.6.31 – 29.11.2026
 - Uhr (Profi) hält an, wenn der Tab im Hintergrund ist; Pfeiltasten wirken nicht hinter der Rückfrage oder mit ⌘/Strg; schnelles Neustarten übernimmt keine alte Antwort
 

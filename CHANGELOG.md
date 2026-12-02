@@ -1,5 +1,8 @@
 # Neuerungen
 
+## 1.6.33 – 02.12.2026
+- Profi: Die Uhr steht, solange „Spiel beenden?“ offen ist
+
 ## 1.6.32 – 30.11.2026
 - Doppelte Songs mit falschem Jahr entfernt („Iris“ und „I'll Be Missing You“ kamen zusätzlich mit dem Jahr eines Best-of-Albums vor), „Centuries“ jetzt 2014
 

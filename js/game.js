@@ -1,7 +1,7 @@
 /* Older or Newer – Spielablauf und Anzeige
    Prinzip wie „Higher or Lower“: Oben steht ein Song mit Jahr, unten läuft ein neuer Song. Älter oder neuer?
    Richtig → der neue Song rückt nach oben, die Serie wächst. Ein Fehler beendet das Spiel. */
-const APP_VERSION = '1.6.32', APP_DATE = '30.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.6.33', APP_DATE = '02.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -242,8 +242,12 @@ function startTimer() {
   clearTimeout(timerFallback);
   const total = DIFF[opt.diff].time * 1000;
   G.tEnd = performance.now() + total;
+  let last = 0;
   const step = now => {
     if (!G || G.locked || G.over) return;
+    // Rückfrage offen („Spiel beenden?“): Uhr anhalten – die Zeit, die das Fenster offen ist, wird hinten angehängt
+    if ($('#askDlg')?.open) { if (last) G.tEnd += now - last; last = now; timerRaf = requestAnimationFrame(step); return; }
+    last = now;
     const left = G.tEnd - now;
     drawTimer(Math.max(0, left / total), left);
     if (left <= 0) return guess(null);

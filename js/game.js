@@ -304,6 +304,7 @@ async function guess(dir) {
   sound(ok ? 'ok' : 'miss');
   if (!ok) {
     G.over = true; G.miss = { cur, next, dir };
+    settle();   // Rekord und Statistik sofort sichern – nicht erst bei „Zum Ergebnis“ (App/Tab vorher geschlossen → sonst verloren)
     setAnswer(false, null, true);
     $('#status').innerHTML = `<button class="big" id="toEnd">${tx('Zum Ergebnis')}</button>`;
     $('#toEnd').onclick = endGame;
@@ -351,15 +352,16 @@ function countYear(el, from, to) {
 
 // Ergebnis werten (einmal): Rekord und Statistik – auch wenn man nach dem Fehler direkt heimgeht statt zum Ergebnis
 function settle() {
+  if (G.settled) return G.settled;   // nur einmal werten – das Ergebnis (war es ein Rekord?) bleibt für die Anzeige
   const best = LS.get(bestKey(), 0), isBest = G.streak > best;
-  if (G.ended) return { best, isBest: false };
-  G.ended = true;   // nur einmal werten (Knopf, Leertaste)
+  G.ended = true;
   if (isBest) LS.set(bestKey(), G.streak);
   recordStats(G);
-  return { best, isBest };
+  return G.settled = { best, isBest };
 }
 function endGame() {
-  if (!G || G.ended) return;
+  if (!G || G.shownEnd) return;
+  G.shownEnd = true;   // Ergebnis nur einmal zeigen (Knopf, Leertaste)
   const { best, isBest } = settle();
   $('#endMode').textContent = modeLabel();
   window.countUp ? countUp($('#endScore'), G.streak, fmtN) : $('#endScore').textContent = fmtN(G.streak);
@@ -609,7 +611,7 @@ function ask(text, okLabel, danger = false) {
     $('#askOk').focus();
   });
 }
-const goHome = () => { stop(); stopTimer(); if (G?.over && !G.ended) settle(); G = null; renderHome(); show('home'); };
+const goHome = () => { stop(); stopTimer(); if (G?.over) settle(); G = null; renderHome(); show('home'); };
 async function leave() {
   if (G && !G.over && G.streak > 0 && !$('#game').classList.contains('hidden') && !(await ask(tx('Spiel beenden? Deine Serie geht verloren.'), tx('Beenden'), true))) return;
   goHome();

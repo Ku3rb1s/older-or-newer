@@ -55,7 +55,7 @@ async function deezer(q) {
     }
     if (!hit) {   // leere Antwort kann ein Deezer-Limit sein: kurz warten, ein zweites Mal
       await sleep(1500);
-      res = await deezer(`${s.a} ${s.t.replace(/s*[([].*$/, '')}`);
+      res = await deezer(`${s.a} ${s.t.replace(/\s*[([].*$/, '')}`);
       hit = res.filter(t => t.readable && t.preview && okVersion(t) && titleOk(t) && artistOk(t)).sort((a, b) => b.rank - a.rank)[0];
     }
     if (hit) out.push({ id: hit.id, t: s.t, a: s.a, y: s.y, ...(s.de ? { de: 1 } : {}), ...(s.auto ? { m: 1 } : {}), c: hit.md5_image || '', r: hit.rank });

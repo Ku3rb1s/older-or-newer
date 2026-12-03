@@ -91,7 +91,7 @@ const cleanTitle = t => baseTitle(t.title_short || t.title).replace(/\s+[-–—
   const DZC = path.join(DATA, 'dz-years.json');
   let dzy = {};
   try { dzy = JSON.parse(fs.readFileSync(DZC, 'utf8')); } catch {}
-  const agrees = c => cache[c.id] >= 1950 && cache[c.id] <= 2026 && dzy[c.id] === cache[c.id];
+  const agrees = c => cache[c.id] >= 1950 && cache[c.id] <= new Date().getFullYear() && dzy[c.id] === cache[c.id];
   const write = () => {
     const lines = list.filter(agrees)
       .sort((x, y) => cache[x.id] - cache[y.id] || x.a.localeCompare(y.a))
@@ -110,6 +110,7 @@ const cleanTitle = t => baseTitle(t.title_short || t.title).replace(/\s+[-–—
   console.log(`${dzTodo.length} Deezer-Albumjahre nachzuschlagen`);
   for (const [i, c] of dzTodo.entries()) {
     const t = await dz('/track/' + c.id);
+    if (!t || t.error || !t.id) continue;   // Fehler/Kontingent: nicht als 0 merken (sonst nie wieder geprüft)
     dzy[c.id] = parseInt(t.release_date || t.album?.release_date) || 0;
     if (i % 100 === 0) { fs.writeFileSync(DZC, JSON.stringify(dzy)); console.log('Deezer', i, '/', dzTodo.length); }
     await sleep(110);

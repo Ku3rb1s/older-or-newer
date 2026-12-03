@@ -1,5 +1,9 @@
 # Neuerungen
 
+## 1.6.34 – 03.12.2026
+- Rekord und Statistik zählen auch, wenn man nach dem Fehler direkt zur Startseite geht
+- Profi: Uhr steht, solange die Einstellungen offen sind
+
 ## 1.6.33 – 02.12.2026
 - Profi: Die Uhr steht, solange „Spiel beenden?“ offen ist
 

@@ -1,7 +1,7 @@
 /* Older or Newer – Spielablauf und Anzeige
    Prinzip wie „Higher or Lower“: Oben steht ein Song mit Jahr, unten läuft ein neuer Song. Älter oder neuer?
    Richtig → der neue Song rückt nach oben, die Serie wächst. Ein Fehler beendet das Spiel. */
-const APP_VERSION = '1.6.33', APP_DATE = '02.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.6.34', APP_DATE = '03.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -246,7 +246,8 @@ function startTimer() {
   const step = now => {
     if (!G || G.locked || G.over) return;
     // Rückfrage offen („Spiel beenden?“): Uhr anhalten – die Zeit, die das Fenster offen ist, wird hinten angehängt
-    if ($('#askDlg')?.open) { if (last) G.tEnd += now - last; last = now; timerRaf = requestAnimationFrame(step); return; }
+    // (auch während die Einstellungen offen sind)
+    if ($('#askDlg')?.open || $('#sheetSettings')?.open) { if (last) G.tEnd += now - last; last = now; timerRaf = requestAnimationFrame(step); return; }
     last = now;
     const left = G.tEnd - now;
     drawTimer(Math.max(0, left / total), left);
@@ -348,12 +349,18 @@ function countYear(el, from, to) {
   });
 }
 
-function endGame() {
-  if (!G || G.ended) return;
-  G.ended = true;   // nur einmal werten (Knopf, Leertaste)
+// Ergebnis werten (einmal): Rekord und Statistik – auch wenn man nach dem Fehler direkt heimgeht statt zum Ergebnis
+function settle() {
   const best = LS.get(bestKey(), 0), isBest = G.streak > best;
+  if (G.ended) return { best, isBest: false };
+  G.ended = true;   // nur einmal werten (Knopf, Leertaste)
   if (isBest) LS.set(bestKey(), G.streak);
   recordStats(G);
+  return { best, isBest };
+}
+function endGame() {
+  if (!G || G.ended) return;
+  const { best, isBest } = settle();
   $('#endMode').textContent = modeLabel();
   window.countUp ? countUp($('#endScore'), G.streak, fmtN) : $('#endScore').textContent = fmtN(G.streak);
   $('#endSub').textContent = G.allDone ? '🎉 ' + tx('Alle Songs geschafft!')
@@ -602,7 +609,7 @@ function ask(text, okLabel, danger = false) {
     $('#askOk').focus();
   });
 }
-const goHome = () => { stop(); stopTimer(); G = null; renderHome(); show('home'); };
+const goHome = () => { stop(); stopTimer(); if (G?.over && !G.ended) settle(); G = null; renderHome(); show('home'); };
 async function leave() {
   if (G && !G.over && G.streak > 0 && !$('#game').classList.contains('hidden') && !(await ask(tx('Spiel beenden? Deine Serie geht verloren.'), tx('Beenden'), true))) return;
   goHome();

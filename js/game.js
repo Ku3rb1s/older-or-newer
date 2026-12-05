@@ -1,7 +1,7 @@
 /* Older or Newer – Spielablauf und Anzeige
    Prinzip wie „Higher or Lower“: Oben steht ein Song mit Jahr, unten läuft ein neuer Song. Älter oder neuer?
    Richtig → der neue Song rückt nach oben, die Serie wächst. Ein Fehler beendet das Spiel. */
-const APP_VERSION = '1.6.34', APP_DATE = '03.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.6.35', APP_DATE = '05.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -287,6 +287,8 @@ async function guess(dir) {
   const { cur, next } = G;
   // dir = null: Bedenkzeit abgelaufen
   const ok = dir === 'newer' ? next.y > cur.y : dir === 'older' ? next.y < cur.y : false;
+  // Schon verloren: wer während des Hochzählens zur Startseite geht, bekommt die Runde trotzdem gewertet
+  if (!ok) G.lost = true;
   const card = $('#board .song.next');
   // Blind: Titel, Interpret und Cover jetzt zeigen
   if (card.classList.contains('blind')) {
@@ -611,7 +613,7 @@ function ask(text, okLabel, danger = false) {
     $('#askOk').focus();
   });
 }
-const goHome = () => { stop(); stopTimer(); if (G?.over) settle(); G = null; renderHome(); show('home'); };
+const goHome = () => { stop(); stopTimer(); if (G?.over || G?.lost) settle(); G = null; renderHome(); show('home'); };
 async function leave() {
   if (G && !G.over && G.streak > 0 && !$('#game').classList.contains('hidden') && !(await ask(tx('Spiel beenden? Deine Serie geht verloren.'), tx('Beenden'), true))) return;
   goHome();

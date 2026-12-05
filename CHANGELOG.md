@@ -1,5 +1,8 @@
 # Neuerungen
 
+## 1.6.35 – 05.12.2026
+- Wer direkt nach einem Fehler (während das Jahr hochzählt) zur Startseite geht, bekommt Rekord und Statistik trotzdem gewertet
+
 ## 1.6.34 – 03.12.2026
 - Rekord und Statistik werden sofort beim Fehler gesichert (nicht erst bei „Zum Ergebnis“) – auch wenn man die Seite danach schließt
 - Profi: Uhr steht, solange die Einstellungen offen sind
